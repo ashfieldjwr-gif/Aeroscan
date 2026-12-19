@@ -15,106 +15,324 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Top HUD badges -->
+    <!-- Top live telemetry HUD -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="12dp"
+        android:layout_margin="10dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/badgeArCore"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_pill"
-            android:fontFamily="monospace"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:text="ARCore: Checking…"
-            android:textColor="@color/text_primary"
-            android:textSize="11sp" />
-
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
             android:orientation="horizontal">
 
             <TextView
-                android:id="@+id/badgeDepth"
+                android:id="@+id/badgeTracking"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_pill"
                 android:fontFamily="monospace"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="Depth: …"
-                android:textColor="@color/text_secondary"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="AR: IDLE"
+                android:textColor="@color/text_primary"
                 android:textSize="11sp" />
 
             <TextView
-                android:id="@+id/badgeRawDepth"
+                android:id="@+id/badgeScanState"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
                 android:background="@drawable/bg_pill"
                 android:fontFamily="monospace"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="Raw Depth: …"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="READY"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/badgePose"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill"
+                android:fontFamily="monospace"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="3dp"
+                android:text="Pose: —"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:visibility="gone" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/badgeDepthStats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_pill"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="3dp"
+            android:text="Depth: —"
+            android:textColor="@color/text_primary"
+            android:textSize="10sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/badgeMeshStats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:background="@drawable/bg_pill"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="3dp"
+            android:text="0 frames · 0 verts · 0 faces · 0 MB"
+            android:textColor="@color/accent"
+            android:textSize="10sp" />
     </LinearLayout>
 
-    <!-- Bottom footer -->
+    <!-- Bottom control dock -->
     <LinearLayout
         android:id="@+id/liveFooter"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:background="@color/bg_bar"
         android:orientation="vertical"
-        android:padding="14dp"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <TextView
-            android:id="@+id/textGlVersion"
-            android:layout_width="wrap_content"
+        <!-- Row 1: View mode + live mesh overlay style -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:text="OpenGL ES: initializing…"
-            android:textColor="@color/accent"
-            android:textSize="11sp" />
+            android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/textConvention"
-            android:layout_width="wrap_content"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeCamera"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Cam"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeDepth"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Depth"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeRawDepth"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Raw"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModeGrid"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="3D Grid"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMeshStyle"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1.05"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Wire"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="11sp"
+                app:cornerRadius="6dp"
+                app:strokeColor="@color/border_strong" />
+        </LinearLayout>
+
+        <!-- Row 2: Quality preset selector -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:fontFamily="monospace"
-            android:text="right_handed_y_up_neg_z_forward · metres"
-            android:textColor="@color/text_muted"
-            android:textSize="11sp" />
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="monospace"
+                android:text="MESH:"
+                android:textColor="@color/text_muted"
+                android:textSize="10sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetLow"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Low Res"
+                android:textAllCaps="false"
+                android:textSize="10sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetStd"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Standard"
+                android:textAllCaps="false"
+                android:textSize="10sp"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPresetDetailed"
+                android:layout_width="0dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="2dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingHorizontal="2dp"
+                android:text="Detailed"
+                android:textAllCaps="false"
+                android:textSize="10sp"
+                app:cornerRadius="6dp" />
+        </LinearLayout>
+
+        <!-- Row 3: Capture workflow controls (Start / Pause / Stop & Save) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartScan"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1.2"
+                android:backgroundTint="@color/status_ok"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Start Scan"
+                android:textAllCaps="false"
+                android:textColor="#09111B"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="6dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPauseScan"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginHorizontal="3dp"
+                android:layout_weight="0.9"
+                android:enabled="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Pause"
+                android:textAllCaps="false"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                app:cornerRadius="6dp"
+                app:strokeColor="@color/border_strong" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStopSave"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1.2"
+                android:backgroundTint="@color/accent"
+                android:enabled="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Stop &amp; Save"
+                android:textAllCaps="false"
+                android:textColor="#09111B"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="6dp" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/textLiveNotes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="OpenGL ES grid/axes preview active. Live ARCore depth point-cloud capture begins in Phase 2."
+            android:text="Ready. Select a mesh preset and tap Start Scan."
             android:textColor="@color/text_secondary"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/textGlVersion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="monospace"
+            android:text="OpenGL ES: initializing…"
+            android:textColor="@color/text_muted"
+            android:textSize="10sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRequestCamera"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             android:backgroundTint="@color/accent"
             android:text="@string/action_grant_camera_verify"
             android:textAllCaps="false"

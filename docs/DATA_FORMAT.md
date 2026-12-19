@@ -13,6 +13,7 @@
 ├── preview.jpg             # Optional — thumbnail for Scan Library
 ├── model.glb               # Optional — reconstructed mesh (glTF 2.0 binary)
 ├── pointcloud.ply          # Optional — live depth or dense point cloud (binary LE PLY)
+├── notes.json              # Optional — structured measurements (mm/cm/m) & freeform notes
 ├── images/                 # Optional — original photographs for Mode B/C
 │   ├── image_0001.jpg
 │   └── image_0002.jpg

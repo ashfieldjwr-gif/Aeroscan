@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Rust / Tauri build artifacts
+target/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/schemas/
+
+# Web / Vite build outputs
+dist/
+desktop/dist/
+*.tsbuildinfo
+
+# Android / Gradle build caches & local config
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/*/build/
+*.apk
+*.aab
+*.dex
+*.class
+captures/
+
+# AeroScan scan data & local runtime storage
+*.aeroscan
+*.aeroscan.tmp
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+scan_data/
+reconstruction_work/
+
+# COLMAP outputs & large media assets
+*.bin
+*.ply
+*.glb
+*.gltf
+*.obj
+
+# Local environment & secrets
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.pfx
+
+# Temp, logs & OS artifacts
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

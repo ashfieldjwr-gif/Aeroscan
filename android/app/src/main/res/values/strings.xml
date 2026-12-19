@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AeroScan</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_detailed">Detailed</string>
+    <string name="nav_review">Review</string>
+    <string name="nav_connect">Connect</string>
+
+    <string name="status_checking">Checking…</string>
+    <string name="action_recheck_arcore">Re-check ARCore</string>
+    <string name="action_grant_camera_verify">Grant Camera &amp; Verify</string>
+</resources>

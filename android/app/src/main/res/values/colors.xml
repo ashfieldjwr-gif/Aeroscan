@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_app">#0E1013</color>
+    <color name="bg_bar">#12151A</color>
+    <color name="bg_surface">#161A21</color>
+    <color name="bg_surface_alt">#1C212A</color>
+    <color name="border_subtle">#252A33</color>
+    <color name="border_strong">#323946</color>
+
+    <color name="text_primary">#E6EBF2</color>
+    <color name="text_secondary">#98A2B3</color>
+    <color name="text_muted">#667085</color>
+
+    <color name="accent">#3B9EFF</color>
+    <color name="accent_soft">#243B9EFF</color>
+
+    <color name="status_ok">#32D583</color>
+    <color name="status_warn">#FDB022</color>
+    <color name="status_danger">#F97066</color>
+</resources>
